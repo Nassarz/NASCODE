@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection:
+    // Allow users to read their own data.
+    // Allow admin to read/write any user data (assuming an 'admin' custom claim or role field).
+    // For simplicity now, allow any authenticated user to create their user doc.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null;
+      // allow write: if request.auth != null && request.auth.uid == userId;
+      // More complex rules for user roles and admin access would go here.
+      // e.g. allow write: if request.auth.uid == userId || request.auth.token.admin == true;
+    }
+
+    // Receipts collection:
+    match /receipts/{receiptId} {
+      // Allow authenticated users to read and create receipts.
+      // For writes (create/update), validate the data:
+      // - 'total' must be a number and an integer (no decimals).
+      // - 'userId' should match the authenticated user's UID (owner access).
+      // - 'items' should be an array.
+      // - 'syncedAt' should be a server timestamp on create/update (handled by client for now, but could be enforced).
+
+      allow read: if request.auth != null; // Or more restrictive: request.auth.uid == resource.data.userId;
+
+      allow create: if request.auth != null
+                    && request.resource.data.total is number
+                    && request.resource.data.total % 1 == 0 // No decimals for UGX total
+                    && request.resource.data.items is list
+                    // && request.resource.data.userId == request.auth.uid // Enforce ownership if using Firebase Auth users
+                    && request.resource.data.size() < 10; // Basic check on number of fields
+
+      // Allow update only by the user who created it, and maintain data integrity.
+      // "Last edit wins" is the default if multiple clients write.
+      // For admin override, you'd need an admin role check.
+      allow update: if request.auth != null
+                    // && request.auth.uid == resource.data.userId // Original owner
+                    && request.resource.data.total is number
+                    && request.resource.data.total % 1 == 0
+                    && request.resource.data.items is list
+                    && request.resource.data.size() < 10;
+                    // Cannot change userId after creation:
+                    // && request.resource.data.userId == resource.data.userId;
+
+      // Deletion might be restricted, e.g., only by admin or not at all (soft delete).
+      // allow delete: if request.auth != null && request.auth.token.admin == true;
+      allow delete: if request.auth != null; // For now, allow authenticated users to delete (consider if needed)
+    }
+  }
+}

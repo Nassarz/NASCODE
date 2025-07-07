@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <title>QuickBill UGX</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/db.js"></script>
+    <script defer src="js/ui.js"></script>
+
+    <!-- Firebase SDKs -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js"></script>
+
+    <!-- Firebase Init and App Logic -->
+    <script type="module" src="js/firebaseInit.js"></script>
+    <script type="module" src="js/sync.js"></script> <!-- Sync logic will be here -->
+    <script defer src="js/app.js"></script> <!-- app.js is not a module, defer normally -->
+
+</head>
+<body>
+    <header>
+        <h1>QuickBill UGX</h1>
+        <div id="auth-container">
+            <button id="loginBtn">Login</button>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="auth-page" class="page active">
+            <h2>Login</h2>
+            <div id="biometric-auth">
+                <p>Use Face ID or PIN to login.</p>
+                <button id="faceIdBtn">Login with Face ID (Simulated)</button>
+                <div id="pin-auth-fallback" style="margin-top: 10px;">
+                    <input type="password" id="pinInput" placeholder="Enter PIN (1234)" maxlength="4">
+                    <button id="pinLoginBtn">Login with PIN</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="receipt-creator-page" class="page" style="display:none;">
+            <h2>Create Receipt</h2>
+            <form id="receiptForm">
+                <div>
+                    <label for="itemName">Item Name:</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div>
+                    <label for="itemPrice">Item Price (UGX):</label>
+                    <input type="number" id="itemPrice" required min="0">
+                </div>
+                <button type="submit">Add Item</button>
+            </form>
+            <h3>Current Receipt Items</h3>
+            <ul id="currentReceiptItems">
+                <!-- Items will be added here by JS -->
+            </ul>
+            <div>
+                <strong>Total: UGX <span id="receiptTotal">0</span></strong>
+            </div>
+            <button id="saveReceiptBtn">Save Receipt</button>
+            <p id="receipt-message" class="message"></p>
+        </section>
+
+        <section id="history-page" class="page" style="display:none;">
+            <h2>Receipt History</h2>
+            <div id="history-controls">
+                <input type="text" id="historySearchInput" placeholder="Search by item name or ID...">
+                <button id="historySearchBtn">Search</button>
+            </div>
+            <ul id="receiptHistoryList">
+                <!-- History will be populated here -->
+            </ul>
+        </section>
+
+        <section id="dashboard-page" class="page" style="display:none;">
+            <h2>Dashboard</h2>
+            <p>Sync Status: <span id="syncStatus">Unknown</span></p>
+            <p>Local Receipts: <span id="localReceiptsCount">0</span></p>
+            <button id="forceSyncBtn">Force Sync</button>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <button class="nav-btn" data-page="receipt-creator-page">Create</button>
+            <button class="nav-btn" data-page="history-page">History</button>
+            <button class="nav-btn" data-page="dashboard-page">Dashboard</button>
+        </nav>
+    </footer>
+
+</body>
+</html>

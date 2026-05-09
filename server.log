@@ -1,0 +1,11 @@
+127.0.0.1 - - [09/May/2026 10:14:05] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:14:05] "GET /css/intcode.webflow.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:14:05] "GET /js/webflow.intcode.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:14:06] code 501, message Unsupported method ('POST')
+127.0.0.1 - - [09/May/2026 10:14:06] "POST /.wf_graphql/csrf HTTP/1.1" 501 -
+127.0.0.1 - - [09/May/2026 10:18:56] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:18:56] "GET /css/intcode.webflow.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:18:56] "GET /js/webflow.intcode.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:18:56] "GET /images/logo.svg HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:18:57] code 501, message Unsupported method ('POST')
+127.0.0.1 - - [09/May/2026 10:18:57] "POST /.wf_graphql/csrf HTTP/1.1" 501 -
